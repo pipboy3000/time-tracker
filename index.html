@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Time Tracker Grid</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Time Tracker (Grid)</p>
+          <h1>Slot Ledger</h1>
+          <p class="subtitle">Click cells to mark time spent. Add rows and columns as you go.</p>
+        </div>
+      </header>
+
+      <section class="toolbar" aria-label="Grid controls">
+        <button class="btn primary" data-action="add-row" type="button">+ Row</button>
+        <button class="btn" data-action="add-col" data-cols="1" type="button">+1 Col</button>
+        <button class="btn" data-action="add-col" data-cols="6" type="button">+6 Col</button>
+        <button class="btn ghost" data-action="reset" type="button">Reset</button>
+      </section>
+
+      <section class="grid-shell">
+        <div class="grid-wrap" role="region" aria-label="Time tracker grid">
+          <table id="grid" class="grid" aria-describedby="grid-help"></table>
+          <div id="empty-state" class="empty-state" aria-live="polite">
+            <p>No rows yet. Add one to start tracking.</p>
+          </div>
+        </div>
+        <p id="grid-help" class="grid-help">Rows are your tasks or resources. Columns are time slots.</p>
+      </section>
+    </main>
+  </body>
+</html>
